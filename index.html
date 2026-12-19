@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天氣熱，球飛得遠？MLB 氣溫、風與全壘打｜天氣與全壘打</title><link rel="stylesheet" href="assets/style.css"></head>
+<body data-root="" data-page="home">
+<header class="top"><nav aria-label="主選單"><span class="brand">天氣與全壘打</span><a href="index.html" aria-current="page">首頁</a><a href="ranking.html">球場排行</a><a href="relation.html">關係強度</a><a href="roof.html">室內 vs 戶外</a><a href="parks/index.html">球場</a><a href="method.html">方法與限制</a></nav>
+<form class="search" role="search"><div class="combo"><input id="q" autocomplete="off" aria-label="找球隊或球場" aria-controls="team-list"
+aria-expanded="false" placeholder="找球隊或球場 ▾"><div id="team-list" class="teamlist" hidden></div></div>
+<button type="submit">搜尋</button><span id="q-msg" class="muted" aria-live="polite"></span></form></header>
+<main><div class="hero"><h1>天氣熱，球飛得遠？MLB 氣溫、風與全壘打</h1><p class="lead">2022–2026 年 MLB 例行賽，11,653 場比賽配上比賽時段的機場測站氣象。控制球場、年份與客隊之後，氣溫和風速跟全壘打數有多大關係？</p></div>
+<section class="cond" aria-label="條件"><b>條件</b>
+<label>球季 <select id="sel-s"><option value="all">全部（2022–2026）</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option></select></label>
+<label>天氣變數 <select id="sel-v"><option value="temp_game">氣溫（每升 5°C）</option><option value="wind_game">風速（每升 1 m/s）</option></select></label>
+<label>單位 <select id="sel-u"><option value="inn">每局（變化 %）</option><option value="game">每場（多幾支）</option></select></label>
+<span id="cond-note" class="muted"></span></section>
+<div class="grid2"><div class="card"><small>主問題</small><p>控制球場與球隊之後，比賽當天的氣溫與風速，和全壘打數有多大關係？</p></div>
+<div class="card"><small>子問題</small><p>效果在不同球場（室內與戶外）之間是否不同？哪些球場明顯高於或低於整體基準？</p></div></div>
+<div id="kpis" class="kpis"></div>
+<h2>三個發現</h2><ol class="findings"><li><b>熱的時候球確實飛得比較遠。</b>控制球場、年份與客隊後，氣溫每升 5°C，每局全壘打 +8.6%（95% CI 6.5% 至 10.7%），約等於每場多 0.20 支（露天球場 9,005 場）。</li><li><b>風速看不出明確效果。</b>每升 1 m/s，每局全壘打 -0.7%（95% CI -1.7% 至 0.3%），信賴區間包含 0。這裡只有風速、沒有風向，順風和逆風會互相抵消。</li><li><b>效果因球場而異。</b>固定屋頂球場（安慰劑）每升 5°C 為 -5.2%（95% CI -18.6% 至 10.4%），包含 0，符合「室內不受天氣影響」；開閉式屋頂球場為 +6.0%（95% CI 2.9% 至 9.1%）；有估計的 24 座露天球場中，2 座明顯高於基準、1 座明顯低於基準，其餘 21 座接近基準（另 4 座不到 50 場，不估）。</li></ol>
+<p class="muted">發現的文字依全部球季、主模型；上方數字卡會跟著條件改變。</p>
+<h2>從這裡開始</h2><div class="cards"><a class="card link" href="ranking.html"><b>球場排行</b><span>每座露天球場的天氣效果，和整體基準比，誰明顯高、誰明顯低。</span></a><a class="card link" href="relation.html"><b>關係強度</b><span>氣溫、風速和全壘打的分組圖，以及所有模型的估計。</span></a><a class="card link" href="roof.html"><b>室內 vs 戶外</b><span>露天、開閉式屋頂、固定屋頂三組的效果並排比較。</span></a><a class="card link" href="parks/index.html"><b>球場</b><span>35 座球場，每座一頁。</span></a><a class="card link" href="method.html"><b>方法與限制</b><span>資料來源、排除規則、模型，以及這份分析回答不了的事。</span></a></div></main>
+<footer><p>The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at &quot;www.retrosheet.org&quot;.</p><p>氣象資料：NOAA NCEI Global Historical Climatology Network hourly (GHCNh)，經 NOAA Open Data Dissemination 計畫於 AWS 取得（CC0）；本站數值為比賽時段平均，並非未經修改的 NOAA 原始資料，本研究與 NOAA 無關。</p><p>題號 19｜產生日期 2026-12-19｜由 <code>src/s06_site.py</code> 從 outputs/ 產生</p></footer>
+<script src="assets/data.js"></script><script src="assets/app.js"></script></body></html>

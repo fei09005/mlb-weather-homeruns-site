@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方法與限制｜天氣與全壘打</title><link rel="stylesheet" href="assets/style.css"></head>
+<body data-root="" data-page="method">
+<header class="top"><nav aria-label="主選單"><span class="brand">天氣與全壘打</span><a href="index.html">首頁</a><a href="ranking.html">球場排行</a><a href="relation.html">關係強度</a><a href="roof.html">室內 vs 戶外</a><a href="parks/index.html">球場</a><a href="method.html" aria-current="page">方法與限制</a></nav>
+<form class="search" role="search"><div class="combo"><input id="q" autocomplete="off" aria-label="找球隊或球場" aria-controls="team-list"
+aria-expanded="false" placeholder="找球隊或球場 ▾"><div id="team-list" class="teamlist" hidden></div></div>
+<button type="submit">搜尋</button><span id="q-msg" class="muted" aria-live="polite"></span></form></header>
+<main><div class="hero"><h1>方法與限制</h1><p class="lead">資料怎麼來、哪些比賽被排除、模型怎麼估、什麼叫「明顯」，以及這份分析回答不了的事。</p></div>
+
+
+<h2>資料來源</h2><ul><li>比賽：Retrosheet game logs，2022–2026 例行賽，兩隊全壘打總數與出局數。</li>
+<li>氣象：NOAA GHCNh 逐時觀測，取離球場最近、符合條件的機場測站；比賽時段（日場當地 13–16 時、夜場 19–22 時）內的氣溫、風速平均。</li>
+<li>球場：座標取自 Wikidata，屋頂類型與地區手動整理（<code>data/parks.csv</code>）。</li></ul>
+<h2>排除規則</h2><div class="tablewrap"><table><thead><tr><th>步驟</th><th>規則</th><th>排除</th><th>剩下</th></tr></thead><tbody><tr><td>0</td><td>game logs 原始列數</td><td class=num>0</td><td class=num>12,148</td></tr><tr><td>1</td><td>美國以外的球場（海外賽等）</td><td class=num>419</td><td class=num>11,729</td></tr><tr><td>2</td><td>暫停後改天打完的比賽</td><td class=num>15</td><td class=num>11,714</td></tr><tr><td>3</td><td>球場對照不到 parks.csv</td><td class=num>0</td><td class=num>11,714</td></tr><tr><td>4</td><td>比賽時段氣溫或風速缺值（不補值）</td><td class=num>61</td><td class=num>11,653</td></tr></tbody></table></div>
+<p>排除合計 <b id="excl-sum">495</b> 場＝原始 12,148 場 − 分析 11,653 場。分析的 11,653 場中：
+露天 9,005 場（主模型）、開閉式屋頂 2,406 場、固定屋頂 242 場（安慰劑）。</p>
+<h2>模型</h2><ul><li>負二項迴歸，依變數是兩隊全壘打總數，以 log(局數) 為 offset，所以效果解讀為「每局」；網站的「每場」＝每局效果 × 該組平均每 9 局全壘打數。</li>
+<li>主模型放球場、年份、客隊固定效果；標準誤以球場 cluster。氣溫報每升 5°C、風速報每升 1 m/s 的變化 %。</li>
+<li>各球場效果：在模型中加入「天氣 × 球場」交互作用，每座球場有自己的斜率；這個斜率只由該球場自己的比賽決定，所以改用 HC1 穩健標準誤（以球場 cluster 會讓標準誤趨近 0）。</li>
+<li>單一球季的結果另外估計（每季重跑一次），場數少、信賴區間寬。</li></ul>
+<h2>什麼叫「明顯」</h2><p>球場的 95% 信賴區間整段在基準（主模型點估計）之上＝明顯高於；整段在之下＝明顯低於；其餘＝接近基準。這個規則沒有把基準本身的誤差算進去，而且同時比很多座球場，難免有一兩座是碰巧被判成「明顯」。</p>
+<h2>限制</h2><ul><li>只有風速、沒有風向：往外野吹和往本壘吹的風會互相抵消。</li>
+<li>沒有開賽時間，只有日／夜場，比賽時段是推定的；測站在機場，不是球場本身。</li>
+<li>開閉式屋頂不知道當天開或關。</li><li>這是觀察資料，氣溫和季節、對戰組合等因素相關，固定效果只能排除一部分。</li>
+<li>每座球場只有幾百場比賽，各球場的估計誤差很大。</li></ul></main>
+<footer><p>The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at &quot;www.retrosheet.org&quot;.</p><p>氣象資料：NOAA NCEI Global Historical Climatology Network hourly (GHCNh)，經 NOAA Open Data Dissemination 計畫於 AWS 取得（CC0）；本站數值為比賽時段平均，並非未經修改的 NOAA 原始資料，本研究與 NOAA 無關。</p><p>題號 19｜產生日期 2026-12-19｜由 <code>src/s06_site.py</code> 從 outputs/ 產生</p></footer>
+<script src="assets/data.js"></script><script src="assets/app.js"></script></body></html>

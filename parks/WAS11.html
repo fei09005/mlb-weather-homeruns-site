@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nationals Park｜天氣與全壘打</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root="../" data-page="park" data-park="WAS11">
+<header class="top"><nav aria-label="主選單"><span class="brand">天氣與全壘打</span><a href="../index.html">首頁</a><a href="../ranking.html">球場排行</a><a href="../relation.html">關係強度</a><a href="../roof.html">室內 vs 戶外</a><a href="../parks/index.html">球場</a><a href="../method.html">方法與限制</a></nav>
+<form class="search" role="search"><div class="combo"><input id="q" autocomplete="off" aria-label="找球隊或球場" aria-controls="team-list"
+aria-expanded="false" placeholder="找球隊或球場 ▾"><div id="team-list" class="teamlist" hidden></div></div>
+<button type="submit">搜尋</button><span id="q-msg" class="muted" aria-live="polite"></span></form></header>
+<main><div class="hero"><h1>Nationals Park</h1><p class="lead">Nationals Park（WAS11）｜露天｜南部｜主隊 WAS</p></div>
+<section class="cond" aria-label="條件"><b>條件</b>
+<label>球季 <select id="sel-s"><option value="all">全部（2022–2026）</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option></select></label>
+<label>天氣變數 <select id="sel-v"><option value="temp_game">氣溫（每升 5°C）</option><option value="wind_game">風速（每升 1 m/s）</option></select></label>
+<label>單位 <select id="sel-u"><option value="inn">每局（變化 %）</option><option value="game">每場（多幾支）</option></select></label>
+<span id="cond-note" class="muted"></span></section>
+<div id="park-kpis" class="kpis"></div><div class="card"><div id="park-chart"></div></div><p id="park-text"></p></main>
+<footer><p>The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at &quot;www.retrosheet.org&quot;.</p><p>氣象資料：NOAA NCEI Global Historical Climatology Network hourly (GHCNh)，經 NOAA Open Data Dissemination 計畫於 AWS 取得（CC0）；本站數值為比賽時段平均，並非未經修改的 NOAA 原始資料，本研究與 NOAA 無關。</p><p>題號 19｜產生日期 2026-12-19｜由 <code>src/s06_site.py</code> 從 outputs/ 產生</p></footer>
+<script src="../assets/data.js"></script><script src="../assets/app.js"></script></body></html>
